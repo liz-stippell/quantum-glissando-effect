@@ -1,5 +1,5 @@
 # The Quantum Glissando Effect
-
+## Getting Started
 To use the Notebook:
 1. Download this repository to your computer. This can be achieved in two main ways:
   - Click the green "<>Code" button and click "Download ZIP"
@@ -13,7 +13,7 @@ To use the Notebook:
 4. Navigate to where these files are saved in the Jupyter Notebook interface
 5. Open the notebook corresponding to your version of Jupyter Notebook (version 7.X.X or version 6.X.X)
 
-## Necessary Packages
+### Necessary Packages
 **_NOTE: THESE PACKAGES ARE AVAILABLE TO INSTALL BY UNCOMMENTING THE LINES IN THE FIRST CELL BLOCK IN THE JUPYTER NOTEBOOK. THIS IS THE RECOMMENDED INSTALLATION METHOD FOR PACKAGES AND HAS BEEN TESTED._**
 
 **Terminal Installation (NOT RECOMMENDED!)**
@@ -24,3 +24,14 @@ To install the packages through the terminal:
 
 If you are using Jupyter Notebook v7.0+ you must also install:
 1. `pip install ipympl`
+
+
+## Description of Files
+`quantum_glissando_effect.ipynb`: Jupyter Notebook used to run the dynamics simulations.
+- Generates in-notebook animations that visualize the expanding box, relevant energies, and projected populations of the eigenstates
+- Creates sound files (`.wav`) which can then be combined with the `.mp4` videos of the dynamics
+
+`combine_audio.ipynb`: Jupyter notebook that takes the generated sound files from  `quantum_glissando_effect.ipynb` and combines them with the videos of the dynamics
+
+`quantum_glissando_effect.py`: Python script **recommended for generating `.mp4` files**
+- Python script version of the `quantum_glissando_effect.ipynb` notebook
