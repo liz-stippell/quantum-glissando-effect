@@ -31,7 +31,7 @@ r_r = 5 * angs
 pes = -e0 * (1 - np.heaviside(r - r_r /2, 0.5)) * np.heaviside(r + r_l /2, 0.5)
 
 # For fast expansion, speed_coeff = 4.5, for slow expansion, speed_coeff = 0.5
-speed_coeff = 0.5
+speed_coeff = 4.5
 
 expansion_distance = 20 * angs
 
@@ -183,9 +183,9 @@ def update_plot(j):
         sound_arr = np.array(sound_list).astype(np.float32)
 
         # Save sound to .wav file for each 10 timesteps
-#        for i in range(0, len(sound_arr)):
-#            sound_arr[i] = sound_arr[i] / np.max(sound_arr)
-#            wavfile.write(f'output_eigh{j}.wav', samfreq, sound_arr[i].astype(np.float32))
+        for i in range(0, len(sound_arr)):
+            sound_arr[i] = sound_arr[i] / np.max(sound_arr)
+            wavfile.write(f'output_eigh{j}.wav', sam_freq, sound_arr[i].astype(np.float32))
 
     return wave_plot, pes_plot, bars, energy, total_energy_text
 # === END === #
@@ -193,10 +193,10 @@ def update_plot(j):
 # === Run The Simulation === #
 ani = FuncAnimation(fig, update_plot, init_func=init, frames=len(t), interval=2, blit=False, repeat=False)
 ax[0].text(10, 0.05, f"Velocity={speed_coeff} \n [Å/fs]")
-#plt.show()
+plt.show()
 # === END === #
 
 # === Save The Animation (Will Not Plot To Notebook If Uncommented) === #
-filename = "slow"
-ani.save(f"{filename}.mp4", writer=FFMpegWriter(fps=60))
+#filename = "fast"
+#ani.save(f"{filename}.mp4", writer=FFMpegWriter(fps=60))
 # === END === #
